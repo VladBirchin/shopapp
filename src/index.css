@@ -1,0 +1,140 @@
+:root {
+  --bg: #0b0d11;
+  --card: #0f1218;
+  --muted: #a2a8b4;
+  --text: #e8ecf3;
+  --brand: #7c5cff;
+  --brand-2: #5ac8fa;
+  --border: #1a1f2a;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #0b0d11 0%, #0d1016 100%);
+  color: var(--text);
+}
+
+a { color: inherit; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,13,17,0.6);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(85% 85% at 30% 30%, var(--brand) 0%, #3d2bbb 100%);
+  box-shadow: 0 0 20px rgba(124,92,255,0.6);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(180deg, #0f1218 0%, #0e1117 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+.
+.card:hover { transform: translateY(-3px); border-color: #242a38; box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+
+.card-img {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(80% 80% at 50% 20%, #121722 0%, #0e121a 100%);
+  border-radius: 10px;
+}
+
+.card-title { margin-top: 10px; font-weight: 600; }
+.card-meta { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.card-price { margin-top: 10px; font-size: 16px; color: var(--brand-2); font-weight: 600; }
+
+.panel {
+  background: linear-gradient(180deg, #0f1218 0%, #0e1117 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.select {
+  appearance: none;
+  background: #0e1117;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: #0e1117;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.chip:hover { border-color: #2a3140; color: #cfd6e6; }
+.chip.active { background: rgba(124,92,255,0.12); color: #cfd6ff; border-color: #2e2a47; }
+
+.filters { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .filters { grid-template-columns: 1.2fr 1fr 1fr; } }
+
+.input {
+  background: #0e1117;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
